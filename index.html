@@ -1,444 +1,494 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rahma Aloui | Portfolio</title>
-<style>
-  :root {
-    --bg: #f5f7fb;
-    --card: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --accent: #2563eb;
-    --accent-soft: #dbeafe;
-    --border: #e5e7eb;
-    --shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
-    --radius: 18px;
-  }
-  * {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-  }
-  body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(180deg, #eef4ff 0%, #f8fafc 35%, #f5f7fb 100%);
-    color: var(--text);
-    line-height: 1.65;
-  }
-  .container {
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 32px 20px 60px;
-  }
-  .hero {
-    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    box-shadow: var(--shadow);
-    padding: 32px;
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 28px;
-    align-items: center;
-  }
-  .photo-wrap {
-    display: flex;
-    justify-content: center;
-  }
-  .photo {
-    width: 145px;
-    height: 145px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 5px solid white;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
-    background: #e5e7eb;
-  }
-  h1 {
-    margin: 0 0 8px;
-    font-size: 2.2rem;
-    line-height: 1.1;
-  }
-  .subtitle {
-    font-size: 1.05rem;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-  .summary {
-    max-width: 760px;
-    margin: 0 0 18px;
-    color: #374151;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 10px;
-  }
-  .links a {
-    text-decoration: none;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-  .links a:hover {
-    transform: translateY(-2px);
-    background: #bfdbfe;
-  }
-  .nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 24px 0 28px;
-  }
-  .nav a {
-    text-decoration: none;
-    color: #374151;
-    background: white;
-    border: 1px solid var(--border);
-    padding: 10px 14px;
-    border-radius: 999px;
-    font-size: 0.92rem;
-    transition: all 0.2s ease;
-  }
-  .nav a:hover {
-    color: var(--accent);
-    border-color: #bfdbfe;
-    background: #eff6ff;
-  }
-  .section {
-    margin-top: 28px;
-  }
-  .section-title {
-    font-size: 1.45rem;
-    margin: 0 0 16px;
-    display: inline-block;
-    padding-bottom: 6px;
-    border-bottom: 3px solid #bfdbfe;
-  }
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 22px;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-  }
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 36px rgba(31, 41, 55, 0.12);
-  }
-  .card h3 {
-    margin-top: 0;
-    margin-bottom: 8px;
-    font-size: 1.08rem;
-  }
-  .date {
-    display: inline-block;
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-  .muted {
-    color: var(--muted);
-  }
-  .pill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .pill {
-    background: #f3f4f6;
-    color: #374151;
-    border: 1px solid #e5e7eb;
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 0.9rem;
-  }
-  .timeline {
-    display: grid;
-    gap: 16px;
-  }
-  .timeline-item {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px 22px;
-  }
-  .timeline-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-  .timeline-top strong {
-    font-size: 1.04rem;
-  }
-  .timeline-role {
-    color: var(--muted);
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-  ul.clean {
-    margin: 10px 0 0 18px;
-    padding: 0;
-  }
-  ul.clean li {
-    margin-bottom: 8px;
-  }
-  .publication-list {
-    display: grid;
-    gap: 12px;
-  }
-  .publication-item {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
-  }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    margin-top: 42px;
-    font-size: 0.92rem;
-  }
-  @media (max-width: 760px) {
-    .hero {
-      grid-template-columns: 1fr;
-      text-align: center;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rahma Aloui | Data Scientist · Computer Vision & Applied AI</title>
+  <meta name="description" content="Rahma Aloui — Ph.D. data scientist building computer vision, foundation-model and GenAI systems that hold up on messy, real-world data. Houston, TX.">
+  <meta property="og:title" content="Rahma Aloui | Data Scientist">
+  <meta property="og:description" content="Computer vision, foundation models and GenAI systems that hold up on real-world data — from research to deployment.">
+  <meta property="og:image" content="https://rahma3199.github.io/profile.jpg">
+  <meta property="og:url" content="https://rahma3199.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --surface: #ffffff;
+      --surface-2: #f3f4f8;
+      --text: #14161f;
+      --muted: #5b6072;
+      --border: #e4e6ee;
+      --accent: #3b5bdb;
+      --accent-soft: #e8edff;
+      --accent-2: #0ca678;
+      --shadow: 0 1px 2px rgba(20,22,31,.04), 0 8px 24px rgba(20,22,31,.06);
+      --radius: 16px;
+      --maxw: 1080px;
     }
-    .links {
-      justify-content: center;
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d0f15; --surface: #151821; --surface-2: #1b1f2a; --text: #eef0f6; --muted: #9aa1b5;
+        --border: #262b38; --accent: #7b93ff; --accent-soft: #1d2440; --accent-2: #38d9a9;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+      }
     }
-    .nav {
-      justify-content: center;
+    :root[data-theme="dark"] {
+      --bg: #0d0f15; --surface: #151821; --surface-2: #1b1f2a; --text: #eef0f6; --muted: #9aa1b5;
+      --border: #262b38; --accent: #7b93ff; --accent-soft: #1d2440; --accent-2: #38d9a9;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
     }
-    .timeline-top {
-      flex-direction: column;
-      gap: 4px;
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
     }
-  }
-</style>
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      width: 34px; height: 34px; border-radius: 10px; cursor: pointer; display: grid; place-items: center;
+    }
+    @media (max-width: 760px) { .nav-links a { display: none; } }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;
+      padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 22%, transparent); }
+    h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.05; letter-spacing: -.035em; margin: 20px 0 10px; font-weight: 800; }
+    .role { font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; color: var(--accent); margin: 0 0 18px; letter-spacing: -.01em; }
+    .lede { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+    .lede strong { color: var(--text); font-weight: 600; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      font-weight: 600; font-size: 15px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn svg { width: 17px; height: 17px; }
+    .portrait {
+      width: 260px; height: 260px; border-radius: 28px; object-fit: cover;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    @media (max-width: 760px) {
+      .hero { padding: 40px 0 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .portrait { width: 132px; height: 132px; border-radius: 22px; order: -1; }
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 8px; }
+    h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.025em; margin: 0 0 12px; line-height: 1.15; }
+    .section-intro { color: var(--muted); max-width: 680px; margin: 0 0 32px; font-size: 17px; }
+
+    /* Pillars */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pillar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .pillar .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+    .pillar h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 15px; }
+    @media (max-width: 860px) { .pillars { grid-template-columns: 1fr; } }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
+      display: flex; flex-direction: column; gap: 12px; transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: var(--shadow); }
+    .card.feature { grid-column: span 2; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .where { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .metric { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 500; color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 12%, transparent); padding: 3px 9px; border-radius: 999px; }
+    .card h3 { margin: 0; font-size: 20px; letter-spacing: -.015em; line-height: 1.3; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+    .card dt { font-weight: 600; color: var(--text); }
+    .card dd { margin: 0; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .tag { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    @media (max-width: 860px) { .projects { grid-template-columns: 1fr; } .card.feature { grid-column: auto; } .card dl { grid-template-columns: 1fr; gap: 2px; } .card dd { margin-bottom: 6px; } }
+
+    /* Timeline */
+    .timeline { position: relative; display: grid; gap: 10px; }
+    .job { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--border); }
+    .job:first-child { border-top: 0; }
+    .job .when { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .job h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+    .job .org { color: var(--accent); font-weight: 600; font-size: 15px; }
+    .job ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .job li { margin: 4px 0; }
+    @media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 6px; } }
+
+    /* Publications */
+    .pubs { display: grid; gap: 12px; }
+    .pub { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .venue { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 4px 8px; border-radius: 8px; justify-self: start; }
+    .pub h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
+    .pub p { margin: 0; font-size: 14px; color: var(--muted); }
+    @media (max-width: 640px) { .pub { grid-template-columns: 1fr; gap: 8px; } }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .skill-group h3 { margin: 0 0 12px; font-size: 15px; }
+    @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
+
+    /* Education + about */
+    .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+    .edu { display: grid; gap: 14px; }
+    .edu-item { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: 0; }
+    .edu-item h3 { margin: 0; font-size: 16px; }
+    .edu-item p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+    .about p { color: var(--muted); font-size: 16px; margin: 0 0 14px; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Contact */
+    .contact {
+      background: linear-gradient(135deg, #3b5bdb, #1c7e8c);
+      color: #fff; border-radius: 24px; padding: 48px; text-align: center;
+    }
+    .contact h2 { color: #fff; }
+    .contact p { color: rgba(255,255,255,.85); max-width: 560px; margin: 0 auto 24px; font-size: 17px; }
+    .contact .cta { justify-content: center; }
+    .contact .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: #fff; }
+    .contact .btn.primary { background: #fff; color: #1b2a6b; border-color: #fff; }
+    @media (max-width: 640px) { .contact { padding: 32px 20px; } }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
-<div class="container">
-<section class="hero">
-<div class="photo-wrap">
-<img src="Image (16).jpg" alt="Rahma Aloui" class="photo">
-</div>
-<div>
-<h1>Rahma Aloui</h1>
-<div class="subtitle">Ph.D. Candidate in Computer Science | Machine Learning | AI Systems | Foundation Models</div>
-<p class="summary">
-        Ph.D. candidate in Computer Science focused on delivering machine learning solutions for complex, real-world and subsurface data. Experienced building computer vision and generative AI systems that stay robust and production-ready under limited or noisy conditions, with a strong foundation in deep learning and data-centric methods.
-</p>
-<div class="links">
-<a href="mailto:rahmaaloui3199@gmail.com">Email</a>
-<a href="https://linkedin.com/in/rahma-aloui-50a820197" target="_blank">LinkedIn</a>
-</div>
-</div>
-</section>
-<nav class="nav">
-<a href="#about">About</a>
-<a href="#projects">Projects</a>
-<a href="#experience">Experience</a>
-<a href="#education">Education</a>
-<a href="#publications">Publications</a>
-<a href="#skills">Skills</a>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Rahma Aloui</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
 </nav>
-<section class="section" id="about">
-<h2 class="section-title">About</h2>
-<div class="card">
-<p>
-        I work at the intersection of machine learning, computer vision, and applied AI systems. My experience spans seismic and medical image segmentation, data-centric AI, foundation models, self-supervised learning, time-series modeling, and full-stack enterprise RAG systems. I enjoy building technically strong solutions that are both research-driven and useful in real-world environments.
-</p>
-</div>
-</section>
-<section class="section" id="projects">
-<h2 class="section-title">Selected Projects</h2>
-<div class="card-grid">
-<div class="card">
-<h3>Quality-Aware Clustering for Seismic Segmentation</h3>
-<div class="date">2025</div>
-<p>
-          Developed an IQA-guided hierarchical clustering framework to identify low-quality seismic data and segmentation failure modes.
-</p>
-<p>
-          Introduced an IQA-guided dendrogram cutting strategy using Silhouette score, Davies&ndash;Bouldin index, and IQA variance, improving Dice by approximately 0.05&ndash;0.10.
-</p>
-</div>
-<div class="card">
-<h3>GAM-UNet for Semantic Segmentation</h3>
-<div class="date">2024</div>
-<p>
-          Developed a U-Net architecture integrating learnable Gabor filters, SCSE attention blocks, and multi-scale feature fusion to segment complex structures in seismic and medical images.
-</p>
-<p>
-          Improved Dice by up to 0.16 over baseline U-Net models.
-</p>
-</div>
-<div class="card">
-<h3>Self-Supervised Learning with Vision Transformers</h3>
-<div class="date">2022</div>
-<p>
-          Investigated hybrid self-supervised approaches (BYOL-ViT, MoCo-ViT) to improve vision transformer performance on limited data.
-</p>
-<p>
-          Enhanced representation learning and generalization without relying on large labeled datasets.
-</p>
-</div>
-</div>
-</section>
-<section class="section" id="experience">
-<h2 class="section-title">Experience</h2>
-<div class="timeline">
-<div class="timeline-item">
-<div class="timeline-top">
-<strong>SLB (Schlumberger)</strong>
-<span class="muted">Jun 2026 &ndash; Aug 2026 | Houston, TX, USA</span>
-</div>
-<div class="timeline-role">Digital Data Science Intern</div>
-<ul class="clean">
-<li>Built a foundation-model seismic segmentation pipeline using DINOv2 features and limited labels for hydrocarbon identification, achieving strong in-survey accuracy without per-survey retraining.</li>
-</ul>
-</div>
-<div class="timeline-item">
-<div class="timeline-top">
-<strong>SLB (Schlumberger)</strong>
-<span class="muted">May 2025 &ndash; Aug 2025 | The Woodlands, TX, USA</span>
-</div>
-<div class="timeline-role">Digital Data Science Intern</div>
-<ul class="clean">
-<li>Developed and deployed a full-stack, production-ready RAG chatbot for SLB's Emissions Department, building both the web interface and backend pipeline for document ingestion, semantic retrieval, prompt engineering, and source-grounded generation.</li>
-</ul>
-</div>
-<div class="timeline-item">
-<div class="timeline-top">
-<strong>Shell</strong>
-<span class="muted">Mar 2023 &ndash; Present | Remote</span>
-</div>
-<div class="timeline-role">AI Researcher</div>
-<ul class="clean">
-<li>Collaborate with Shell's Data-Centric AI team to diagnose root causes of seismic segmentation performance loss, improving model architectures, evaluating image quality, and analyzing domain-generalization gaps across surveys.</li>
-</ul>
-</div>
-<div class="timeline-item">
-<div class="timeline-top">
-<strong>Quantitative Imaging Lab, University of Houston</strong>
-<span class="muted">Jan 2023 &ndash; Present | Houston, TX, USA</span>
-</div>
-<div class="timeline-role">Ph.D. Researcher &amp; Teaching Assistant</div>
-<ul class="clean">
-<li>Develop deep learning and data-centric methods for medical and seismic segmentation, focusing on cross-domain generalization, image quality, and limited-data learning.</li>
-</ul>
-</div>
-<div class="timeline-item">
-<div class="timeline-top">
-<strong>Advanced Learning, AI and Control Lab, University of Houston</strong>
-<span class="muted">Apr 2022 &ndash; Sep 2022 | Houston, TX, USA</span>
-</div>
-<div class="timeline-role">Deep Learning Research Fellow</div>
-<ul class="clean">
-<li>Developed LSTM forecasting models integrated into a Model Predictive Control framework for blood glucose prediction.</li>
-</ul>
-</div>
-<div class="timeline-item">
-<div class="timeline-top">
-<strong>XAI Lab, Concordia University</strong>
-<span class="muted">Jun 2021 &ndash; Aug 2021 | Montreal, QC, Canada</span>
-</div>
-<div class="timeline-role">ML Research Assistant</div>
-<ul class="clean">
-<li>Evaluated machine learning and deep learning models for photovoltaic production forecasting.</li>
-</ul>
-</div>
-</div>
-</section>
-<section class="section" id="education">
-<h2 class="section-title">Education</h2>
-<div class="card-grid">
-<div class="card">
-<h3>University of Houston</h3>
-<div class="date">Expected May 2027</div>
-<p><strong>Ph.D. in Computer Science</strong></p>
-<p class="muted">Graduate Tuition Fellowship</p>
-</div>
-<div class="card">
-<h3>University of Houston</h3>
-<div class="date">2026</div>
-<p><strong>M.S. in Computer Science</strong></p>
-<p>GPA: 3.65/4.00</p>
-</div>
-<div class="card">
-<h3>&Eacute;cole Polytechnique de Tunisie</h3>
-<div class="date">2022</div>
-<p><strong>B.S. in Multidisciplinary Engineering (Signals and Systems)</strong></p>
-<p class="muted">Rank: 70/1500</p>
-</div>
-</div>
-</section>
-<section class="section" id="publications">
-<h2 class="section-title">Publications</h2>
-<div class="publication-list">
-<div class="publication-item">VISAPP 2026 &mdash; <strong>QAC: Quality-Aware Clustering for Data-Centric Seismic Segmentation</strong></div>
-<div class="publication-item">DTOG 2025 &mdash; <strong>Conversational AI for Emissions Intelligence</strong></div>
-<div class="publication-item">VISAPP 2025 &mdash; <strong>GAM-UNet for Semantic Segmentation</strong></div>
-<div class="publication-item">CVPR Workshops 2024 &mdash; <strong>Domain Shifts in Person Re-Identification: A Survey and Analysis</strong></div>
-<div class="publication-item">SEG Workshop 2024 &mdash; <strong>Addressing the Challenges in Processing Data for Land and Shallow Water in the Middle East</strong></div>
-</div>
-</section>
-<section class="section" id="skills">
-<h2 class="section-title">Skills</h2>
-<div class="card">
-<div class="pill-list">
-<span class="pill">Python</span>
-<span class="pill">C++</span>
-<span class="pill">SQL</span>
-<span class="pill">MATLAB</span>
-<span class="pill">Bash</span>
-<span class="pill">PyTorch</span>
-<span class="pill">Scikit-learn</span>
-<span class="pill">OpenCV</span>
-<span class="pill">AWS</span>
-<span class="pill">GCP</span>
-<span class="pill">Full-Stack Development</span>
-<span class="pill">Semantic Segmentation</span>
-<span class="pill">Foundation Models</span>
-<span class="pill">SAM2</span>
-<span class="pill">DINOv2</span>
-<span class="pill">ViT</span>
-<span class="pill">RAG</span>
-<span class="pill">LLMs</span>
-<span class="pill">Clustering</span>
-<span class="pill">Time-Series Modeling</span>
-<span class="pill">Git</span>
-<span class="pill">Linux</span>
-<span class="pill">Arabic</span>
-<span class="pill">French</span>
-<span class="pill">English</span>
-</div>
-</div>
-</section>
-<footer>
-&copy; 2026 Rahma Aloui &mdash; Portfolio Website
-</footer>
-</div>
+
+<main id="top">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><span class="dot"></span>Open to full-time roles from Spring 2027 · Houston or relocation</span>
+        <h1>Rahma Aloui</h1>
+        <p class="role">Data Scientist · Computer Vision · Applied AI</p>
+        <p class="lede">I build machine learning that holds up on <strong>data that doesn't behave</strong> — noisy, scarce labels, shifting conditions — and I take it all the way to <strong>systems people actually use</strong>. Ph.D. candidate at the University of Houston, with deployed work at SLB and research with Shell.</p>
+        <div class="cta">
+          <a class="btn primary" href="Rahma_Aloui_Resume.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            Resume
+          </a>
+          <a class="btn" href="mailto:rahmaaloui3199@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Email
+          </a>
+          <a class="btn" href="https://linkedin.com/in/rahma-aloui-50a820197" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://scholar.google.com/citations?user=5456QMEAAAAJ&hl=en" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.93A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.43L24 9.5z"/></svg>
+            Scholar
+          </a>
+        </div>
+      </div>
+      <img class="portrait" src="profile.jpg" alt="Portrait of Rahma Aloui" width="260" height="260">
+    </div>
+
+  </header>
+
+  <!-- What I do -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">What I do</p>
+      <h2>From messy data to models people trust</h2>
+      <p class="section-intro">A model earns trust when it beats the baseline a team already uses, on their own data, inside their own systems. That's the bar I work to.</p>
+      <div class="pillars">
+        <div class="pillar reveal">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Computer vision &amp; foundation models</h3>
+          <p>Segmentation and detection with DINOv2, SAM2, ViT and custom U-Nets — built to generalize with very few labels.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>GenAI &amp; LLM systems</h3>
+          <p>Full-stack RAG assistants and agentic workflows — ingestion, retrieval, prompting, deployment and monitoring.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
+          <h3>Data science &amp; evaluation</h3>
+          <p>Predictive and time-series modeling, data-quality diagnostics, and rigorous benchmarking against strong baselines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects that shipped or got published</h2>
+      <p class="section-intro">Industry deployments in energy, plus peer-reviewed research on making vision models reliable.</p>
+
+      <div class="projects">
+        <article class="card feature reveal">
+          <div class="card-top"><span class="where">SLB · 2026 · Deployed</span><span class="metric">0.70 IoU</span></div>
+          <h3>Few-label hydrocarbon segmentation with vision foundation models</h3>
+          <dl>
+            <dt>Problem</dt><dd>Identify hydrocarbons across seismic surveys when domain experts can label only a handful of examples per survey.</dd>
+            <dt>Approach</dt><dd>DINOv2 for feature extraction and SAM2 for segmentation, adapted with limited labels instead of full retraining.</dd>
+            <dt>Result</dt><dd>0.70 IoU with strong generalization across survey registrations; deployed locally within SLB's systems.</dd>
+          </dl>
+          <div class="tags"><span class="tag">DINOv2</span><span class="tag">SAM2</span><span class="tag">Few-shot</span><span class="tag">PyTorch</span><span class="tag">Seismic</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="where">SLB · 2025 · Deployed</span><span class="metric">3 days to prototype</span></div>
+          <h3>Conversational AI for Emissions Intelligence</h3>
+          <p>Designed and built a full-stack RAG assistant for SLB's Emissions Department — document ingestion, semantic retrieval, prompt engineering, backend and frontend — for live tracking, insights, statistics and recommendations. Deployed on Google Cloud Vertex AI with latency and performance monitoring. Presented at DTOG 2025.</p>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">Vertex AI</span><span class="tag">FastAPI</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="where">VISAPP 2026</span><span class="metric">+0.05–0.10 Dice</span></div>
+          <h3>QAC: Quality-Aware Clustering for Data-Centric Seismic Segmentation</h3>
+          <p>An image-quality-guided hierarchical clustering framework that finds low-quality data and segmentation failure modes before they hurt results — using an IQA-guided dendrogram cut based on Silhouette, Davies–Bouldin and IQA variance.</p>
+          <div class="tags"><span class="tag">Data-centric AI</span><span class="tag">Clustering</span><span class="tag">IQA</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="where">VISAPP 2025</span><span class="metric">+0.16 Dice</span></div>
+          <h3>GAM-UNet for fine-structure segmentation</h3>
+          <p>A U-Net variant with learnable Gabor filters for texture-sensitive features, SCSE attention and multi-scale fusion — for thin, curvilinear structures in seismic and medical images such as retinal vessels.</p>
+          <div class="tags"><span class="tag">Architecture design</span><span class="tag">Attention</span><span class="tag">Medical imaging</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="where">Shell · Ongoing</span><span class="metric">Few-shot</span></div>
+          <h3>Unified cross-domain representations</h3>
+          <p>Diagnosing why segmentation degrades across surveys and building representations that generalize across data sources with only a few labeled examples per new domain.</p>
+          <div class="tags"><span class="tag">Domain generalization</span><span class="tag">Few-shot</span><span class="tag">Seismic</span></div>
+        </article>
+
+        <article class="card feature reveal">
+          <div class="card-top"><span class="where">University of Houston · 2022</span><span class="metric">R² = 0.95</span></div>
+          <h3>Insulin prediction inside a control loop</h3>
+          <p>LSTM models predicting insulin requirements for Type 2 diabetes patients, benchmarked against multiple baselines and integrated into a Model Predictive Control framework for automated glucose regulation.</p>
+          <div class="tags"><span class="tag">Time series</span><span class="tag">LSTM</span><span class="tag">MPC</span><span class="tag">Healthcare</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2>Where I've worked</h2>
+      <div class="timeline">
+        <div class="job reveal">
+          <div class="when">Jun – Aug 2026<br>Houston, TX</div>
+          <div>
+            <h3>Digital Data Science Intern</h3>
+            <div class="org">SLB (Schlumberger)</div>
+            <ul>
+              <li>Built and deployed a DINOv2 + SAM2 pipeline to identify hydrocarbons across seismic surveys from limited expert labels, reaching 0.70 IoU.</li>
+              <li>Generalized across survey registrations with a few labels per new survey rather than full retraining.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">May – Aug 2025<br>The Woodlands, TX</div>
+          <div>
+            <h3>Digital Data Science Intern</h3>
+            <div class="org">SLB (Schlumberger)</div>
+            <ul>
+              <li>Built a full-stack RAG chatbot for the Emissions Department from concept to working app in 3 days.</li>
+              <li>Deployed on Google Cloud Vertex AI and monitored performance and latency; presented at DTOG 2025.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Mar 2023 – Present</div>
+          <div>
+            <h3>AI Researcher</h3>
+            <div class="org">Shell</div>
+            <ul>
+              <li>Improve deep learning segmentation of complex, curvilinear seismic structures across datasets from different locations.</li>
+              <li>Investigate image quality assessment to explain segmentation degradation; presented at the SEG Workshop 2024.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Jan 2023 – Present<br>Houston, TX</div>
+          <div>
+            <h3>Ph.D. Researcher &amp; Teaching Assistant</h3>
+            <div class="org">Quantitative Imaging Lab, University of Houston</div>
+            <ul>
+              <li>Deep learning for computer vision in medical and seismic imaging.</li>
+              <li>TA for Digital Image Processing and Numerical Methods.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Apr – Sep 2022<br>Houston, TX</div>
+          <div>
+            <h3>Deep Learning Research Fellow</h3>
+            <div class="org">Advanced Learning, AI &amp; Control Lab, University of Houston</div>
+            <ul><li>LSTM insulin prediction (R² 0.95) integrated into Model Predictive Control.</li></ul>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Jun – Aug 2021<br>Montreal, QC</div>
+          <div>
+            <h3>ML Research Assistant</h3>
+            <div class="org">XAI Lab, Concordia University</div>
+            <ul><li>Benchmarked ML and deep learning models for photovoltaic energy forecasting in collaboration with CNRS, France.</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="publications">
+    <div class="wrap">
+      <p class="eyebrow">Publications &amp; talks</p>
+      <h2>Peer-reviewed work and industry talks</h2>
+      <p class="section-intro">Full list on <a href="https://scholar.google.com/citations?user=5456QMEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <div class="pubs">
+        <div class="pub reveal"><span class="venue">VISAPP 2026</span><div><h3>QAC: Quality-Aware Clustering for Data-Centric Seismic Segmentation</h3><p>Conference paper</p></div></div>
+        <div class="pub reveal"><span class="venue">DTOG 2025</span><div><h3>Conversational AI for Emissions Intelligence</h3><p>Industry talk</p></div></div>
+        <div class="pub reveal"><span class="venue">VISAPP 2025</span><div><h3>GAM-UNet for Semantic Segmentation</h3><p>Conference paper</p></div></div>
+        <div class="pub reveal"><span class="venue">CVPRW 2024</span><div><h3>Domain Shifts in Person Re-Identification: A Survey and Analysis</h3><p>CVPR Workshops · 8-author team, first empirical review of domain shift across UDA, DG and lifelong Re-ID</p></div></div>
+        <div class="pub reveal"><span class="venue">SEG 2024</span><div><h3>Addressing the Challenges in Processing Data for Land and Shallow Water in the Middle East</h3><p>SEG Workshop talk</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow">Toolbox</p>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-group reveal"><h3>Computer vision</h3><div class="tags"><span class="tag">Semantic segmentation</span><span class="tag">DINOv2</span><span class="tag">SAM2</span><span class="tag">ViT</span><span class="tag">U-Net</span><span class="tag">Self-supervised learning</span><span class="tag">Few-shot</span><span class="tag">OpenCV</span></div></div>
+        <div class="skill-group reveal"><h3>GenAI &amp; LLMs</h3><div class="tags"><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">Agentic AI</span><span class="tag">Prompt engineering</span><span class="tag">NLP</span></div></div>
+        <div class="skill-group reveal"><h3>Data science &amp; ML</h3><div class="tags"><span class="tag">Predictive modeling</span><span class="tag">Time series</span><span class="tag">Clustering</span><span class="tag">Feature engineering</span><span class="tag">Model evaluation</span><span class="tag">Scikit-learn</span><span class="tag">PyTorch</span></div></div>
+        <div class="skill-group reveal"><h3>Engineering &amp; cloud</h3><div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Google Cloud Vertex AI</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Git</span><span class="tag">Linux</span></div></div>
+        <div class="skill-group reveal"><h3>Foundations</h3><div class="tags"><span class="tag">Signal processing</span><span class="tag">Control theory / MPC</span><span class="tag">Applied mathematics</span><span class="tag">Physics-based modeling</span><span class="tag">MATLAB</span></div></div>
+        <div class="skill-group reveal"><h3>Languages</h3><div class="tags"><span class="tag">English</span><span class="tag">French</span><span class="tag">Arabic</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education + About -->
+  <section id="education">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Education</p>
+        <h2>Education</h2>
+        <div class="edu">
+          <div class="edu-item"><h3>Ph.D. in Computer Science</h3><p>University of Houston · Expected Spring 2027 · Graduate Tuition Fellowship</p></div>
+          <div class="edu-item"><h3>M.S. in Computer Science</h3><p>University of Houston · 2026 · GPA 3.65/4.00</p></div>
+          <div class="edu-item"><h3>B.S. in Multidisciplinary Engineering (Signals &amp; Systems)</h3><p>École Polytechnique de Tunisie · 2022 · National entrance exam rank 70/1500</p></div>
+        </div>
+      </div>
+      <div class="about">
+        <p class="eyebrow">About me</p>
+        <h2>A bit more</h2>
+        <p>I trained as an engineer in signals, systems and control in Tunisia, did ML research in Montreal, and have spent the last several years in Houston applying deep learning to energy and medical data.</p>
+        <p>That path left me with one recurring question: how far can we trust a model when real data stops looking like training data? I like working right at that gap — and alongside the geoscientists, engineers and business teams who rely on the answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>Let's talk</h2>
+        <p>I'm looking for data science, computer vision and applied AI roles starting in 2027. Based in Houston and open to relocation.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:rahmaaloui3199@gmail.com">rahmaaloui3199@gmail.com</a>
+          <a class="btn" href="https://linkedin.com/in/rahma-aloui-50a820197" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="Rahma_Aloui_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Rahma Aloui · Houston, TX</footer>
+
+<script>
+  // Theme toggle (remembers choice)
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    btn.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  // Fade sections in on scroll
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 </body>
 </html>
- 
